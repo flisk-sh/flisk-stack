@@ -16,7 +16,7 @@
     "@types/node": "^20.0.0",
     "typescript": "^5.7.2",
     "@biomejs/biome": "^2.6.9",
-    "prisma": "7.5.0"
+    "prisma": "7.10.1"
   },
   "dependencies": {
     "@prisma/client": "7.5.0"

@@ -11,7 +11,7 @@
   "dependencies": {
     "@prisma/client": "7.5.0",
     "@prisma/engines": "7.5.0",
-    "prisma": "7.5.0"
+    "prisma": "7.10.1"
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
