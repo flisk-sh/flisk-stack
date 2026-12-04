@@ -21,7 +21,7 @@
     "@types/node": "^20.0.0",
     "typescript": "^5.7.2",
     "@biomejs/biome": "^2.6.9",
-    "vite": "^6.4.1",
+    "vite": "^8.4.0",
     "@vitejs/plugin-vue": "^5.2.4",
     "vue-tsc": "^2.2.0"
   }
