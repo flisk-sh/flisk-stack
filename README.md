@@ -1,6 +1,6 @@
 # flisk-stack
 
-**A convention-over-configuration full-stack app skeleton, run locally by [Flisk](https://github.com/flisk-sh/flisk).**
+**A convention-over-configuration full-stack app skeleton, run locally by [Flisk](https://github.com/flisk-sh/flisk-cli).**
 
 Add a feature by adding a file. An Action becomes an endpoint, a Job becomes a background task, a view becomes a page, and a migration folder becomes a schema change (plain SQL that `prisma migrate deploy` applies). You don't edit a route file, a queue registry or a router config. One command starts the whole thing on your laptop: Postgres, migrations, API, worker and web app.
 
@@ -143,7 +143,7 @@ TEST_DATABASE_URL=postgresql://flisk_stack:<DB_PASSWORD from .env>@localhost:154
 
 ## Related
 
-- [Flisk CLI](https://github.com/flisk-sh/flisk): the engine that runs this
+- [Flisk CLI](https://github.com/flisk-sh/flisk-cli): the engine that runs this
 - [flisk-agent-stack](https://github.com/flisk-sh/flisk-agent-stack): the same idea for AI agents
 - [flisk-ecommerce-example](https://github.com/flisk-sh/flisk-ecommerce-example)
 
