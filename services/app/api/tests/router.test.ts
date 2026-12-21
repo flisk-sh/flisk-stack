@@ -65,3 +65,36 @@ describe('registerActions', () => {
     expect(other.headers.get('Access-Control-Allow-Origin')).toBeNull();
   });
 });
+
+// hono 5: non-Error throws reach onError (wrapped in an Error), and CORS still answers only the local frontend origin.
+describe('hono 5 behaviour the API relies on', () => {
+  const boom = defineAction({
+    name: 'Boom',
+    method: 'GET',
+    path: '/boom',
+    handle: () => {
+      throw 'not an Error';
+    },
+  });
+  const empty = defineAction({ name: 'Empty', method: 'GET', path: '/empty', handle: () => undefined });
+  const edge = createApp([boom, empty]);
+
+  it('turns a thrown string into the 500 JSON error instead of leaking it out of fetch()', async () => {
+    const res = await edge.request('/boom');
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({ error: 'Internal Server Error' });
+  });
+
+  it('serialises an action that returns nothing as an empty data envelope', async () => {
+    const res = await edge.request('/empty');
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({});
+  });
+
+  it('allows the local frontend origin and no other', async () => {
+    const ok = await edge.request('/health', { headers: { Origin: 'http://app.demo.localhost:8080' } });
+    expect(ok.headers.get('access-control-allow-origin')).toBe('http://app.demo.localhost:8080');
+    const other = await edge.request('/health', { headers: { Origin: 'https://evil.example' } });
+    expect(other.headers.get('access-control-allow-origin')).toBeNull();
+  });
+});
