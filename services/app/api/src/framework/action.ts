@@ -4,7 +4,7 @@ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
 export interface ActionContext<I = Record<string, unknown>> {
   params: Record<string, string>;
-  query: Record<string, string>;
+  query: Record<string, string | undefined>;
   /** The request body, already checked against `rules` and stripped to the fields they name. */
   input: I;
 }
