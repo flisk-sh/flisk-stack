@@ -19,6 +19,6 @@
     "prisma": "7.10.1"
   },
   "dependencies": {
-    "@prisma/client": "7.5.0"
+    "@prisma/client": "7.10.1"
   }
 }
