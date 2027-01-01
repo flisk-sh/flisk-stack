@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { defineJob, loadJobs } from '../src/framework/job';
 import { type JobRow, type QueueStore, runJob } from '../src/framework/queue';
+import { fileURLToPath } from 'node:url';
 
 function fakeStore() {
   const calls: string[] = [];
@@ -51,7 +52,7 @@ describe('runJob', () => {
 
 describe('loadJobs', () => {
   it('names each job after its file in src/Jobs', async () => {
-    const jobs = await loadJobs(new URL('../src/Jobs', import.meta.url).pathname);
+    const jobs = await loadJobs(fileURLToPath(new URL('../src/Jobs', import.meta.url)));
     expect([...jobs.keys()]).toEqual(['NotifyNewPost']);
   });
 });

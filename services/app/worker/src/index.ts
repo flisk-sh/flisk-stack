@@ -1,6 +1,7 @@
 import { SQL, sleep } from 'bun';
 import { loadJobs } from './framework/job';
 import { postgresStore, reserveNext, runJob } from './framework/queue';
+import { fileURLToPath } from 'node:url';
 
 const url = process.env.DATABASE_URL;
 if (!url) throw new Error('DATABASE_URL is not set. Flisk provides it when the service enables the prisma feature.');
@@ -11,7 +12,7 @@ u.searchParams.delete('schema');
 const sql = new SQL(u.toString());
 
 const pollIntervalMs = Number(process.env.WORKER_POLL_INTERVAL ?? 1000);
-const jobs = await loadJobs(new URL('./Jobs', import.meta.url).pathname);
+const jobs = await loadJobs(fileURLToPath(new URL('./Jobs', import.meta.url)));
 const store = postgresStore(sql);
 let running = true;
 
